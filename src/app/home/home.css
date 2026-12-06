@@ -1,0 +1,22 @@
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+input[type='search'] {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+strong {
+  color: var(--color-accent);
+}
+
+small {
+  color: var(--color-muted);
+}

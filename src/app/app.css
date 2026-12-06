@@ -1,0 +1,85 @@
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-logo {
+  height: 40px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ---------- Language switcher ---------- */
+.lang-switcher {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang-switcher button {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  color: var(--color-text);
+}
+
+.lang-switcher button:hover {
+  border-color: var(--color-accent);
+}
+
+.lang-switcher button.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Theme toggle switch ---------- */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 3.5rem;
+  height: 1.75rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.theme-switch__icon {
+  color: var(--color-muted);
+}
+
+.theme-switch__knob {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+  transition: inset-inline-start 0.2s ease;
+}
+
+.theme-switch[aria-checked='true'] .theme-switch__knob {
+  inset-inline-start: calc(100% - 1.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__knob {
+    transition: none;
+  }
+}

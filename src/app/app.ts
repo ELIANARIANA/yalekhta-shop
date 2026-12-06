@@ -1,13 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
 import { Home } from './home/home';
+import { AppLang, LanguageService } from './services/language';
+import { ThemeService } from './services/theme';
 
 @Component({
-  imports: [RouterOutlet, Home],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [Home],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('yalekhta-shop');
+  langService = inject(LanguageService);
+  themeService = inject(ThemeService);
+
+  switchLang(lang: AppLang): void {
+    this.langService.setLanguage(lang);
+  }
 }

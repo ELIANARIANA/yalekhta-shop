@@ -1,5 +1,8 @@
 <section>
+    <p>{{ langService.texts()['subtitle'] }}</p>
+<input type="search" [placeholder]="langService.texts()['searchPlaceholder']" />
     <h1>{{  shopTitle }}</h1>
     <p> Aktuelles Highlight: <strong>{{ featuredItemName }} </strong></p>
     <small>{{ shippingInfo }}</small>
 </section>
+

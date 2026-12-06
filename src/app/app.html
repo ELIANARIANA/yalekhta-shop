@@ -1,1 +1,28 @@
-<app-home></app-home>
+<header class="brand-header">
+  <img class="brand-logo" src="/assets/logo.svg" alt="Yalekhta Logo" />
+
+  <div class="header-controls">
+    <nav class="lang-switcher" aria-label="Sprache wählen">
+      <button type="button" [class.active]="langService.currentLang() === 'de'" (click)="switchLang('de')">DE</button>
+      <button type="button" [class.active]="langService.currentLang() === 'en'" (click)="switchLang('en')">EN</button>
+      <button type="button" [class.active]="langService.currentLang() === 'ar'" (click)="switchLang('ar')">عربي</button>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-switch"
+      role="switch"
+      aria-label="Dark mode"
+      [attr.aria-checked]="themeService.theme() === 'dark'"
+      (click)="themeService.toggle()"
+    >
+      <span class="theme-switch__icon" aria-hidden="true">☀</span>
+      <span class="theme-switch__icon" aria-hidden="true">☾</span>
+      <span class="theme-switch__knob" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <app-home />
+</main>
