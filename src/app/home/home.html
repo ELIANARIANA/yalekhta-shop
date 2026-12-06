@@ -1,8 +1,13 @@
 <section>
-    <p>{{ langService.texts()['subtitle'] }}</p>
-<input type="search" [placeholder]="langService.texts()['searchPlaceholder']" />
-    <h1>{{  shopTitle }}</h1>
-    <p> Aktuelles Highlight: <strong>{{ featuredItemName }} </strong></p>
-    <small>{{ shippingInfo }}</small>
+  <h1>{{ shopTitle }}</h1>
+  <p class="subtitle">{{ langService.texts()['subtitle'] }}</p>
+  <input
+    type="search"
+    [attr.aria-label]="langService.texts()['searchLabel']"
+    [placeholder]="langService.texts()['searchPlaceholder']"
+  />
+  <p>
+    {{ langService.texts()['highlight'] }}: <strong>{{ featuredItemName }}</strong>
+  </p>
+  <small>{{ langService.texts()['shipping'] }}</small>
 </section>
-

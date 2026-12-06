@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <title>YalekhtaShop</title>
@@ -8,14 +8,24 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script>
-    // Apply the saved/system theme before Angular boots to avoid a light-mode flash.
+    // Apply the saved/system theme and the saved language direction before Angular boots,
+    // to avoid a light-mode flash and an LTR→RTL layout jump.
+    // Keep in sync with ThemeService and LanguageService (storage keys and values).
     (function () {
-      var theme;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      var root = document.documentElement;
+      var theme, lang;
+      try {
+        theme = localStorage.getItem('theme');
+        lang = localStorage.getItem('lang');
+      } catch (e) {}
       if (theme !== 'light' && theme !== 'dark') {
         theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
-      document.documentElement.setAttribute('data-theme', theme);
+      root.setAttribute('data-theme', theme);
+      if (lang === 'de' || lang === 'en' || lang === 'ar') {
+        root.lang = lang;
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      }
     })();
   </script>
 </head>

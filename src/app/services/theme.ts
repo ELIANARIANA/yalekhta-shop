@@ -16,20 +16,24 @@ export class ThemeService {
 
   constructor() {
     effect(() => {
-      const theme = this.theme();
-      this.document.documentElement.setAttribute('data-theme', theme);
-      if (this.isBrowser) {
-        try {
-          localStorage.setItem(STORAGE_KEY, theme);
-        } catch {
-          // Storage unavailable (e.g. private mode) – theme still applies for this session.
-        }
-      }
+      this.document.documentElement.setAttribute('data-theme', this.theme());
     });
   }
 
+  /**
+   * Explicit user choice: switch the theme and remember it. The system preference is
+   * deliberately not saved, so users who never toggle keep following their OS setting.
+   */
   toggle(): void {
-    this.theme.update((t) => (t === 'dark' ? 'light' : 'dark'));
+    const next: AppTheme = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    if (this.isBrowser) {
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Storage unavailable (e.g. private mode) – theme still applies for this session.
+      }
+    }
   }
 
   private getInitialTheme(): AppTheme {

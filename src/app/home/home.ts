@@ -8,9 +8,9 @@ import { LanguageService } from '../services/language';
   templateUrl: './home.html',
 })
 export class Home {
-   langService = inject(LanguageService);
-   
+  langService = inject(LanguageService);
+
+  // Brand and product names stay untranslated.
   shopTitle = 'Yalekhta & Assyrian Crafts';
   featuredItemName = 'Assyrian Wedding Yalekhta';
-  shippingInfo = 'Versand aus Deutschland weltweit';
 }

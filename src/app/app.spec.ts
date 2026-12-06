@@ -1,12 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes)],
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -15,11 +19,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Yalekhta & Assyrian Crafts');
+  it('should render the home page at the root route', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'Yalekhta & Assyrian Crafts',
+    );
   });
 
   it('should toggle dark mode from the header switch', async () => {
@@ -36,5 +41,19 @@ describe('App', () => {
     const after = root.getAttribute('data-theme');
     expect(after).not.toBe(before);
     expect(toggle.getAttribute('aria-checked')).toBe(String(after === 'dark'));
+  });
+
+  it('should translate the header accessibility labels', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    (compiled.querySelectorAll<HTMLButtonElement>('.lang-switcher button')[1]).click(); // EN
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('.lang-switcher')?.getAttribute('aria-label')).toBe(
+      'Choose language',
+    );
+    expect(compiled.querySelector('.theme-switch')?.getAttribute('aria-label')).toBe('Dark mode');
   });
 });

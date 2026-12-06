@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Home } from './home/home';
+import { RouterOutlet } from '@angular/router';
 import { AppLang, LanguageService } from './services/language';
 import { ThemeService } from './services/theme';
 
 @Component({
   selector: 'app-root',
-  imports: [Home],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

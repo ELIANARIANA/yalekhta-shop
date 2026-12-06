@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Angular web shop and catalog for Assyrian Yalekhta, Tanztuch (dance scarf), Kopalla and Kliele. Early stage: one `Home` component, no routes yet. The UI is in three languages (German default, English, Arabic with RTL).
+Angular web shop and catalog for Assyrian Yalekhta, Tanztuch (dance scarf), Kopalla and Kliele. Early stage: one route (`''` → `Home`), rendered through `<router-outlet>` in `app.html`. The UI is in three languages (German default, English, Arabic with RTL).
 
 ## README.md
 
@@ -25,11 +25,10 @@ See @README.md for the project overview.
 - **Angular 22, standalone components, signals, zoneless defaults.** Components declare `imports` directly, and there are no NgModules. File naming follows the new style, without type suffixes: `home/home.ts` exports class `Home` and `services/language.ts` exports `LanguageService`.
 - **SSR + prerendering.** `angular.json` uses `outputMode: "server"`. The browser entry is `src/main.ts` with `app.config.ts` (router + client hydration). The server entry is `src/main.server.ts` with `app.config.server.ts`, which merges the base config. `app.routes.server.ts` prerenders every route (`'**'` → `RenderMode.Prerender`). `src/server.ts` is the Express server; add any API endpoints there.
 - **SSR-safe code is required.** Do not touch `window` or `localStorage` directly in components or services. Inject `DOCUMENT` and guard browser-only APIs with `isPlatformBrowser(inject(PLATFORM_ID))`, as `ThemeService` does.
-- **Theming** (`services/theme.ts`): a signal holds `'light' | 'dark'`, and an effect writes `data-theme` on `<html>` and saves the value to `localStorage['theme']`. An inline script in `src/index.html` applies the saved or system theme before Angular boots, so the page doesn't flash light first. Keep it in sync with `ThemeService` (same storage key and values). Colors are CSS custom properties in `src/styles.css` (`:root` and `:root[data-theme='dark']`). Use the `--color-*` tokens rather than hard-coded colors.
-- **i18n** (`services/language.ts`): a homemade approach, not `@angular/localize`. A `TRANSLATIONS` record for each `AppLang` (`de | en | ar`) is exposed as the computed signal `texts()`. An effect sets `<html lang>` and `dir="rtl"` for Arabic, so layouts should use logical CSS properties (`margin-inline-start` and so on) to work in RTL. Add new UI strings to all three languages. Templates read them as `langService.texts()['key']`: bracket access is required because `noPropertyAccessFromIndexSignature` is on.
+- **Theming** (`services/theme.ts`): a signal holds `'light' | 'dark'`, and an effect writes `data-theme` on `<html>`. Only `toggle()` saves to `localStorage['theme']`; users who never toggle keep following their OS setting. An inline script in `src/index.html` applies the saved or system theme (and saved language `lang`/`dir`) before Angular boots, so the page doesn't flash. Keep it in sync with `ThemeService` and `LanguageService` (same storage keys and values). Colors are CSS custom properties in `src/styles.css` (`:root` and `:root[data-theme='dark']`). Use the `--color-*` tokens rather than hard-coded colors.
+- **i18n** (`services/language.ts`): a homemade approach, not `@angular/localize`. A `TRANSLATIONS` record for each `AppLang` (`de | en | ar`) is exposed as the computed signal `texts()`. `setLanguage()` saves the choice to `localStorage['lang']`, which is restored at startup. An effect sets `<html lang>` and `dir="rtl"` for Arabic, so layouts should use logical CSS properties (`margin-inline-start` and so on) to work in RTL. Add new UI strings, including `aria-label`s, to all three languages. Brand and product names stay untranslated. Templates read them as `langService.texts()['key']`: bracket access is required because `noPropertyAccessFromIndexSignature` is on.
 - Component style budget: 4kB warning, 8kB error per component (production build). Initial bundle: 500kB warning, 1MB error.
 
 ## Known loose ends
 
 - `app.html` references `/assets/logo.svg`, but `public/` (the only asset folder) has only `favicon.ico`.
-- `Home` still has hard-coded German strings (`shippingInfo`, "Aktuelles Highlight") that aren't translated yet.
