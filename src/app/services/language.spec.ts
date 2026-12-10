@@ -28,6 +28,16 @@ describe('LanguageService', () => {
     expect(service.currentLang()).toBe('en');
   });
 
+  it('should show "price on request" for a missing price and format euros otherwise', () => {
+    const service = TestBed.inject(LanguageService);
+    expect(service.price(null)).toBe('Preis auf Anfrage');
+    expect(service.price(49)).toContain('49');
+    expect(service.price(49)).toContain('€');
+
+    service.setLanguage('en');
+    expect(service.price(null)).toBe('Price on request');
+  });
+
   it('should ignore an invalid saved value', () => {
     localStorage.setItem('lang', 'fr');
     const service = TestBed.inject(LanguageService);

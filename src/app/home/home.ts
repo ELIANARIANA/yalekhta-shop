@@ -1,19 +1,22 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ProductCard } from '../product-card/product-card';
+import { ProductImage } from '../product-image/product-image';
 import { LanguageService } from '../services/language';
+import { ProductService } from '../services/products';
+import { INSTAGRAM_URL } from '../shop-info';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, ProductCard, ProductImage],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
 export class Home {
-  langService = inject(LanguageService);
+  protected readonly lang = inject(LanguageService);
+  protected readonly productService = inject(ProductService);
+  protected readonly instagramUrl = INSTAGRAM_URL;
 
-  // Brand and product names stay untranslated.
-  shopTitle = 'Yalekhta & Assyrian Crafts';
-  featuredItemName = 'Assyrian Wedding Yalekhta';
-
-  /** Orders and questions go through Instagram DMs. */
-  readonly instagramUrl = 'https://www.instagram.com/yalekhta.assyrian.wedding/';
+  // Brand name stays untranslated.
+  protected readonly shopTitle = 'Yalekhta & Assyrian Crafts';
 }

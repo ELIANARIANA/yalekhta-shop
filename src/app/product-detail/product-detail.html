@@ -1,0 +1,30 @@
+<section class="page">
+  <a class="back" routerLink="/products">{{ lang.texts()['backToProducts'] }}</a>
+
+  @if (product(); as p) {
+    <article class="detail">
+      <div class="gallery">
+        @for (src of p.images; track src) {
+          <app-product-image [src]="src" [alt]="lang.pick(p.name)" />
+        } @empty {
+          <app-product-image [alt]="lang.pick(p.name)" [label]="lang.pick(category()!.name)" />
+        }
+      </div>
+
+      <div class="info">
+        <p class="category">
+          {{ lang.pick(category()!.name) }} · {{ lang.texts()['handmade'] }}
+        </p>
+        <h1>{{ lang.pick(p.name) }}</h1>
+        <p class="price">{{ lang.price(p.price) }}</p>
+        <p class="description">{{ lang.pick(p.description) }}</p>
+        <a class="button" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
+          {{ lang.texts()['inquire'] }}
+        </a>
+        <p class="shipping">{{ lang.texts()['shipping'] }}</p>
+      </div>
+    </article>
+  } @else {
+    <p>{{ lang.texts()['notFound'] }}</p>
+  }
+</section>

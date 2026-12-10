@@ -1,0 +1,41 @@
+<section class="page">
+  <h1>{{ lang.texts()['productsTitle'] }}</h1>
+
+  <div class="toolbar">
+    <nav class="filters" [attr.aria-label]="lang.texts()['filterLabel']">
+      <a
+        routerLink="/products"
+        [class.active]="activeCategory() === null"
+        [attr.aria-current]="activeCategory() === null ? 'page' : null"
+        >{{ lang.texts()['all'] }}</a
+      >
+      @for (c of productService.categories; track c.id) {
+        <a
+          routerLink="/products"
+          [queryParams]="{ category: c.id }"
+          [class.active]="activeCategory() === c.id"
+          [attr.aria-current]="activeCategory() === c.id ? 'page' : null"
+          >{{ lang.pick(c.name) }}</a
+        >
+      }
+    </nav>
+
+    <input
+      type="search"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+      [attr.aria-label]="lang.texts()['searchLabel']"
+      [placeholder]="lang.texts()['searchPlaceholder']"
+    />
+  </div>
+
+  @if (filtered().length) {
+    <div class="product-grid">
+      @for (p of filtered(); track p.slug) {
+        <app-product-card [product]="p" />
+      }
+    </div>
+  } @else {
+    <p class="empty">{{ lang.texts()['noResults'] }}</p>
+  }
+</section>

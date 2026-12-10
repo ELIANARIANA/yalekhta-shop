@@ -1,18 +1,34 @@
-<section>
-  <h1>{{ shopTitle }}</h1>
-  <p class="subtitle">{{ langService.texts()['subtitle'] }}</p>
-  <input
-    type="search"
-    [attr.aria-label]="langService.texts()['searchLabel']"
-    [placeholder]="langService.texts()['searchPlaceholder']"
-  />
-  <p>
-    {{ langService.texts()['highlight'] }}: <strong>{{ featuredItemName }}</strong>
-  </p>
-  <small>{{ langService.texts()['shipping'] }}</small>
-  <p>
-    <a class="inquire" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
-      {{ langService.texts()['inquire'] }}
-    </a>
-  </p>
+<section class="hero">
+  <div class="page">
+    <h1>{{ shopTitle }}</h1>
+    <p class="subtitle">{{ lang.texts()['subtitle'] }}</p>
+    <p class="hero-text">{{ lang.texts()['heroText'] }}</p>
+    <div class="actions">
+      <a class="button" routerLink="/products">{{ lang.texts()['viewAll'] }}</a>
+      <a class="button secondary" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
+        {{ lang.texts()['inquire'] }}
+      </a>
+    </div>
+    <small>{{ lang.texts()['shipping'] }}</small>
+  </div>
+</section>
+
+<section class="page">
+  <h2>{{ lang.texts()['categories'] }}</h2>
+  <div class="categories">
+    @for (c of productService.categories; track c.id) {
+      <a routerLink="/products" [queryParams]="{ category: c.id }">
+        <app-product-image [alt]="lang.pick(c.name)" [label]="lang.pick(c.name)" />
+      </a>
+    }
+  </div>
+</section>
+
+<section class="page">
+  <h2>{{ lang.texts()['featured'] }}</h2>
+  <div class="product-grid">
+    @for (p of productService.featured(); track p.slug) {
+      <app-product-card [product]="p" />
+    }
+  </div>
 </section>

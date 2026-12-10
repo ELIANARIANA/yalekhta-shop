@@ -1,39 +1,44 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Home } from './home';
 import { LanguageService } from '../services/language';
+import { ProductService } from '../services/products';
 
 describe('Home', () => {
-  let component: Home;
   let fixture: ComponentFixture<Home>;
+  let el: HTMLElement;
 
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Home],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
-    component = fixture.componentInstance;
+    el = fixture.nativeElement;
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render title', () => {
+    expect(el.querySelector('h1')?.textContent).toContain('Yalekhta & Assyrian Crafts');
   });
 
-  it('should render title', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Yalekhta & Assyrian Crafts');
+  it('should show a tile for every category and a card for every featured product', () => {
+    const products = TestBed.inject(ProductService);
+    expect(el.querySelectorAll('.categories a').length).toBe(products.categories.length);
+    expect(el.querySelectorAll('app-product-card').length).toBe(products.featured().length);
   });
 
   it('should translate all UI text when the language changes', async () => {
     TestBed.inject(LanguageService).setLanguage('en');
     await fixture.whenStable();
 
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('Current highlight');
+    const text = el.textContent ?? '';
+    expect(text).toContain('Featured pieces');
+    expect(text).toContain('Price on request');
     expect(text).toContain('Worldwide shipping from Germany');
-    expect(text).not.toContain('Aktuelles Highlight');
+    expect(text).not.toContain('Preis auf Anfrage');
     expect(text).not.toContain('Versand');
   });
 });

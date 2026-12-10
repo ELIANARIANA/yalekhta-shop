@@ -1,6 +1,13 @@
 <header class="brand-header">
   <a class="brand-link" routerLink="/" aria-label="Yalekhta – Home"><app-logo /></a>
 
+  <nav class="main-nav" [attr.aria-label]="langService.texts()['mainNav']">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{
+      langService.texts()['navHome']
+    }}</a>
+    <a routerLink="/products" routerLinkActive="active">{{ langService.texts()['navProducts'] }}</a>
+  </nav>
+
   <div class="header-controls">
     <nav class="lang-switcher" [attr.aria-label]="langService.texts()['chooseLanguage']">
       <button type="button" [class.active]="langService.currentLang() === 'de'" (click)="switchLang('de')">DE</button>

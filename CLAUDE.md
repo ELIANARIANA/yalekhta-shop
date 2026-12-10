@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Angular web shop and catalog for Assyrian Yalekhta, Tanztuch (dance scarf), Kopalla and Kliele. Early stage: one route (`''` → `Home`), rendered through `<router-outlet>` in `app.html`. The UI is in three languages (German default, English, Arabic with RTL).
+Angular web shop and catalog for Assyrian Yalekhta, Tanztuch (dance scarf), Kopalla and Kliele. It's a catalog, not a store: no cart or checkout; customers inquire via Instagram DM. Routes: `''` → `Home`, `products` → `ProductList` (`?category=` filter), `products/:slug` → `ProductDetail`. The UI is in three languages (German default, English, Arabic with RTL).
 
 ## README.md
 
@@ -29,4 +29,8 @@ See @README.md for the project overview.
 - **i18n** (`services/language.ts`): a homemade approach, not `@angular/localize`. A `TRANSLATIONS` record for each `AppLang` (`de | en | ar`) is exposed as the computed signal `texts()`. `setLanguage()` saves the choice to `localStorage['lang']`, which is restored at startup. An effect sets `<html lang>` and `dir="rtl"` for Arabic, so layouts should use logical CSS properties (`margin-inline-start` and so on) to work in RTL. Add new UI strings, including `aria-label`s, to all three languages. Brand and product names stay untranslated. Templates read them as `langService.texts()['key']`: bracket access is required because `noPropertyAccessFromIndexSignature` is on.
 - Component style budget: 4kB warning, 8kB error per component (production build). Initial bundle: 500kB warning, 1MB error.
 - **Logo** (`logo/logo.ts`): a temporary inline-SVG text logo (simplified Assyrian flag sun + "Yalekhta"), inline so it follows light/dark mode. Replace it when a real logo exists.
-- **Orders** go through the sister's Instagram DMs (`instagramUrl` in `home/home.ts`); there is no cart or checkout.
+- **Products:** the model and categories live in `models/product.ts`, and data in `data/products.ts` (currently placeholder samples, `price: null` = "price on request", empty `images` = styled placeholder). Pages read products **only** through `ProductService` (`services/products.ts`), because a headless CMS will replace the local data later and only that service should change then. Product names and descriptions are `Localized` (`Record<AppLang, string>`): render them with `lang.pick(...)` and prices with `lang.price(...)`.
+- **Route inputs:** `withComponentInputBinding()` is on, so route params (`:slug`) and query params (`?category=`) arrive as component `input()`s.
+- **Prerendering products:** `app.routes.server.ts` prerenders one page per product via `getPrerenderParams` (from `ProductService`). Once products come from a CMS, new products need a rebuild, or the route should switch to `RenderMode.Server`.
+- **Shared styles:** `.page`, `.product-grid` and `.button` are global (in `src/styles.css`), because several components use them.
+- **Orders** go through the Instagram DMs (`INSTAGRAM_URL` in `shop-info.ts`).
