@@ -28,7 +28,5 @@ See @README.md for the project overview.
 - **Theming** (`services/theme.ts`): a signal holds `'light' | 'dark'`, and an effect writes `data-theme` on `<html>`. Only `toggle()` saves to `localStorage['theme']`; users who never toggle keep following their OS setting. An inline script in `src/index.html` applies the saved or system theme (and saved language `lang`/`dir`) before Angular boots, so the page doesn't flash. Keep it in sync with `ThemeService` and `LanguageService` (same storage keys and values). Colors are CSS custom properties in `src/styles.css` (`:root` and `:root[data-theme='dark']`). Use the `--color-*` tokens rather than hard-coded colors.
 - **i18n** (`services/language.ts`): a homemade approach, not `@angular/localize`. A `TRANSLATIONS` record for each `AppLang` (`de | en | ar`) is exposed as the computed signal `texts()`. `setLanguage()` saves the choice to `localStorage['lang']`, which is restored at startup. An effect sets `<html lang>` and `dir="rtl"` for Arabic, so layouts should use logical CSS properties (`margin-inline-start` and so on) to work in RTL. Add new UI strings, including `aria-label`s, to all three languages. Brand and product names stay untranslated. Templates read them as `langService.texts()['key']`: bracket access is required because `noPropertyAccessFromIndexSignature` is on.
 - Component style budget: 4kB warning, 8kB error per component (production build). Initial bundle: 500kB warning, 1MB error.
-
-## Known loose ends
-
-- `app.html` references `/assets/logo.svg`, but `public/` (the only asset folder) has only `favicon.ico`.
+- **Logo** (`logo/logo.ts`): a temporary inline-SVG text logo (simplified Assyrian flag sun + "Yalekhta"), inline so it follows light/dark mode. Replace it when a real logo exists.
+- **Orders** go through the sister's Instagram DMs (`instagramUrl` in `home/home.ts`); there is no cart or checkout.

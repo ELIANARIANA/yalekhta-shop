@@ -13,4 +13,7 @@ export class Home {
   // Brand and product names stay untranslated.
   shopTitle = 'Yalekhta & Assyrian Crafts';
   featuredItemName = 'Assyrian Wedding Yalekhta';
+
+  /** Orders and questions go through Instagram DMs. */
+  readonly instagramUrl = 'https://www.instagram.com/yalekhta.assyrian.wedding/';
 }

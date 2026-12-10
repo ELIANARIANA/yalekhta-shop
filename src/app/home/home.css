@@ -25,3 +25,18 @@ strong {
 small {
   color: var(--color-muted);
 }
+
+.inquire {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inquire:hover {
+  filter: brightness(1.1);
+}

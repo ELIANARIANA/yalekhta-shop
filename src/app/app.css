@@ -8,8 +8,8 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.brand-logo {
-  height: 40px;
+.brand-link {
+  text-decoration: none;
 }
 
 .header-controls {
