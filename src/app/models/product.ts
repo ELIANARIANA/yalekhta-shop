@@ -39,7 +39,11 @@ export const CATEGORIES: readonly Category[] = [
     name: { de: 'Kopalla', en: 'Kopalla', ar: 'كوبالا' },
     subtitle: { de: 'Tanzstab', en: 'Dance stick', ar: 'عصا الرقص' },
   },
-  { id: 'kliele', name: { de: 'Kliele', en: 'Kliele', ar: 'كليلي' } },
+  {
+    id: 'kliele',
+    name: { de: 'Kliele', en: 'Kliele', ar: 'كليلي' },
+    subtitle: { de: 'Hochzeitskrönung', en: 'Wedding crowning', ar: 'إكليل الزفاف' },
+  },
 ];
 
 export function isCategoryId(value: unknown): value is CategoryId {
