@@ -34,7 +34,11 @@ export const CATEGORIES: readonly Category[] = [
     name: { de: 'Yalekhta', en: 'Yalekhta', ar: 'يالخثا' },
     subtitle: { de: 'Tanztuch', en: 'Dance scarf', ar: 'منديل الرقص' },
   },
-  { id: 'kopalla', name: { de: 'Kopalla', en: 'Kopalla', ar: 'كوبالا' } },
+  {
+    id: 'kopalla',
+    name: { de: 'Kopalla', en: 'Kopalla', ar: 'كوبالا' },
+    subtitle: { de: 'Tanzstab', en: 'Dance stick', ar: 'عصا الرقص' },
+  },
   { id: 'kliele', name: { de: 'Kliele', en: 'Kliele', ar: 'كليلي' } },
 ];
 
