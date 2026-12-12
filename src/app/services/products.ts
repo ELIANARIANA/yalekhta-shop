@@ -23,4 +23,9 @@ export class ProductService {
   category(id: CategoryId) {
     return CATEGORIES.find((c) => c.id === id)!;
   }
+
+  /** Photo for a category tile: the first image of its first product, if any. */
+  coverImage(id: CategoryId): string | undefined {
+    return this.all().find((p) => p.category === id && p.images.length)?.images[0];
+  }
 }

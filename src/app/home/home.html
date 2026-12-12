@@ -28,7 +28,11 @@
         appReveal
         [revealDelay]="i * 90"
       >
-        <app-product-image [alt]="lang.pick(c.name)" [label]="lang.pick(c.name)" />
+        @let cover = productService.coverImage(c.id);
+        <app-product-image [src]="cover" [alt]="lang.pick(c.name)" [label]="lang.pick(c.name)" />
+        @if (cover) {
+          <span class="category-label">{{ lang.pick(c.name) }}</span>
+        }
       </a>
     }
   </div>

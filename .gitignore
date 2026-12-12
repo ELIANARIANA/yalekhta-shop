@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Original photos/videos from the shop (large; only optimized copies in public/ are committed)
+/media-original

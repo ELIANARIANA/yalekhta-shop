@@ -28,12 +28,12 @@ describe('ProductList', () => {
   });
 
   it('should filter by the category query parameter', async () => {
-    fixture.componentRef.setInput('category', 'tanztuch');
+    fixture.componentRef.setInput('category', 'kopalla');
     await fixture.whenStable();
 
     const expected = TestBed.inject(ProductService)
       .products()
-      .filter((p) => p.category === 'tanztuch').length;
+      .filter((p) => p.category === 'kopalla').length;
     expect(cardCount()).toBe(expected);
   });
 
@@ -45,7 +45,7 @@ describe('ProductList', () => {
 
   it('should search in every language', async () => {
     const input = el.querySelector<HTMLInputElement>('input[type="search"]')!;
-    input.value = 'dance scarf'; // English name, while the page is in German
+    input.value = 'with crown'; // English name, while the page is in German
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
 

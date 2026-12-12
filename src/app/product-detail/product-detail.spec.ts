@@ -20,20 +20,20 @@ describe('ProductDetail', () => {
   }
 
   it('should show the product name, price on request and the Instagram link', async () => {
-    const el: HTMLElement = (await render('yalekhta-blue-gold')).nativeElement;
+    const el: HTMLElement = (await render('yalekhta-assyrian-flag')).nativeElement;
 
-    expect(el.querySelector('h1')?.textContent).toContain('Yalekhta Blau-Gold');
+    expect(el.querySelector('h1')?.textContent).toContain('Yalekhta Assyrische Flagge');
     expect(el.textContent).toContain('Preis auf Anfrage');
     expect(el.querySelector('a.button')?.getAttribute('href')).toContain('instagram.com');
   });
 
   it('should translate the product when the language changes', async () => {
-    const fixture = await render('yalekhta-blue-gold');
+    const fixture = await render('yalekhta-assyrian-flag');
     TestBed.inject(LanguageService).setLanguage('ar');
     await fixture.whenStable();
 
     const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelector('h1')?.textContent).toContain('يالخثا أزرق وذهبي');
+    expect(el.querySelector('h1')?.textContent).toContain('يالخثا العلم الآشوري');
     expect(el.textContent).toContain('السعر عند الطلب');
   });
 
