@@ -31,7 +31,12 @@
         @let cover = productService.coverImage(c.id);
         <app-product-image [src]="cover" [alt]="lang.pick(c.name)" [label]="lang.pick(c.name)" />
         @if (cover) {
-          <span class="category-label">{{ lang.pick(c.name) }}</span>
+          <span class="category-label">
+            {{ lang.pick(c.name) }}
+            @if (c.subtitle) {
+              <small>{{ lang.pick(c.subtitle) }}</small>
+            }
+          </span>
         }
       </a>
     }

@@ -1,10 +1,13 @@
 import { Localized } from '../services/language';
 
-export type CategoryId = 'yalekhta' | 'tanztuch' | 'kopalla' | 'kliele';
+export type CategoryId = 'yalekhta' | 'kopalla' | 'kliele';
 
 export interface Category {
   id: CategoryId;
+  /** The Assyrian name, the same in every language. */
   name: Localized;
+  /** Optional translation shown small under the name, and found by search. */
+  subtitle?: Localized;
 }
 
 export interface Product {
@@ -21,10 +24,16 @@ export interface Product {
   featured: boolean;
 }
 
-/** Assyrian product names stay the same in every language; only Tanztuch is translated. */
+/**
+ * Assyrian product names stay the same in every language. "Tanztuch" is not a separate
+ * category: it is the German word for a Yalekhta, so it is the Yalekhta subtitle.
+ */
 export const CATEGORIES: readonly Category[] = [
-  { id: 'yalekhta', name: { de: 'Yalekhta', en: 'Yalekhta', ar: 'يالخثا' } },
-  { id: 'tanztuch', name: { de: 'Tanztuch', en: 'Dance scarf', ar: 'منديل الرقص' } },
+  {
+    id: 'yalekhta',
+    name: { de: 'Yalekhta', en: 'Yalekhta', ar: 'يالخثا' },
+    subtitle: { de: 'Tanztuch', en: 'Dance scarf', ar: 'منديل الرقص' },
+  },
   { id: 'kopalla', name: { de: 'Kopalla', en: 'Kopalla', ar: 'كوبالا' } },
   { id: 'kliele', name: { de: 'Kliele', en: 'Kliele', ar: 'كليلي' } },
 ];

@@ -35,9 +35,11 @@ export class ProductList {
         return true;
       }
       // Search every language, so "dance scarf" also finds the item while the page is in German.
+      const productCategory = this.productService.category(p.category);
       const haystack = [
         ...Object.values(p.name),
-        ...Object.values(this.productService.category(p.category).name),
+        ...Object.values(productCategory.name),
+        ...Object.values(productCategory.subtitle ?? {}),
       ]
         .join(' ')
         .toLowerCase();

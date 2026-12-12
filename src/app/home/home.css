@@ -114,6 +114,13 @@ h1 {
   text-align: center;
 }
 
+.category-label small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
 /* ---------- Why us ---------- */
 .why {
   background-color: var(--color-surface);
