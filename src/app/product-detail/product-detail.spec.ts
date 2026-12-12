@@ -27,6 +27,14 @@ describe('ProductDetail', () => {
     expect(el.querySelector('a.button')?.getAttribute('href')).toContain('instagram.com');
   });
 
+  it('should make each photo a button that opens the photo viewer', async () => {
+    const el: HTMLElement = (await render('yalekhta-assyrian-flag')).nativeElement;
+
+    const button = el.querySelector('button.photo');
+    expect(button?.getAttribute('aria-label')).toBe('Foto vergrößern');
+    expect(el.querySelector('app-photo-viewer dialog')).not.toBeNull();
+  });
+
   it('should translate the product when the language changes', async () => {
     const fixture = await render('yalekhta-assyrian-flag');
     TestBed.inject(LanguageService).setLanguage('ar');

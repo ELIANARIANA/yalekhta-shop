@@ -28,4 +28,9 @@ export class ProductService {
   coverImage(id: CategoryId): string | undefined {
     return this.all().find((p) => p.category === id && p.images.length)?.images[0];
   }
+
+  /** Larger copy of a product photo for zooming ('x.webp' -> 'x-large.webp', see CLAUDE.md). */
+  largeImage(src: string): string {
+    return src.replace(/\.webp$/, '-large.webp');
+  }
 }

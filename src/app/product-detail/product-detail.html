@@ -5,16 +5,35 @@
     <article class="detail">
       <div class="gallery">
         @for (src of p.images; track src) {
-          <app-product-image [src]="src" [alt]="lang.pick(p.name)" />
+          <button
+            type="button"
+            class="photo zoom"
+            (click)="openPhoto(src)"
+            [attr.aria-label]="lang.texts()['enlargePhoto']"
+          >
+            <app-product-image [src]="src" [alt]="lang.pick(p.name)" />
+            <span class="magnifier" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+              </svg>
+            </span>
+          </button>
         } @empty {
           <app-product-image [alt]="lang.pick(p.name)" [label]="lang.pick(category()!.name)" />
         }
       </div>
 
       <div class="info">
-        <p class="category">
-          {{ lang.pick(category()!.name) }} · {{ lang.texts()['handmade'] }}
-        </p>
+        <p class="category">{{ lang.pick(category()!.name) }} · {{ lang.texts()['handmade'] }}</p>
         <h1>{{ lang.pick(p.name) }}</h1>
         <p class="price">{{ lang.price(p.price) }}</p>
         <p class="description">{{ lang.pick(p.description) }}</p>
@@ -24,6 +43,7 @@
         <p class="shipping">{{ lang.texts()['shipping'] }}</p>
       </div>
     </article>
+    <app-photo-viewer [src]="viewerSrc()" [alt]="lang.pick(p.name)" />
   } @else {
     <p>{{ lang.texts()['notFound'] }}</p>
   }

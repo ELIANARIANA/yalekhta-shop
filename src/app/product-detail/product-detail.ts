@@ -1,5 +1,6 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PhotoViewer } from '../photo-viewer/photo-viewer';
 import { ProductImage } from '../product-image/product-image';
 import { LanguageService } from '../services/language';
 import { ProductService } from '../services/products';
@@ -7,7 +8,7 @@ import { INSTAGRAM_URL } from '../shop-info';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, ProductImage],
+  imports: [RouterLink, ProductImage, PhotoViewer],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })
@@ -24,4 +25,13 @@ export class ProductDetail {
     const p = this.product();
     return p ? this.products.category(p.category) : undefined;
   });
+
+  /** The large photo shown in the full-screen viewer. */
+  protected readonly viewerSrc = signal<string | undefined>(undefined);
+  private readonly viewer = viewChild(PhotoViewer);
+
+  protected openPhoto(src: string): void {
+    this.viewerSrc.set(this.products.largeImage(src));
+    this.viewer()?.open();
+  }
 }
