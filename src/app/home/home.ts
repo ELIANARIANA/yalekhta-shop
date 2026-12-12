@@ -18,6 +18,9 @@ export class Home {
   protected readonly productService = inject(ProductService);
   protected readonly instagramUrl = INSTAGRAM_URL;
 
+  /** Silent 14 s loop of the sister's work (cut from her Instagram video, see CLAUDE.md). */
+  protected readonly heroVideo = '/videos/hero-yalekhta.mp4';
+
   /** Icons for the three "why us" items: handmade, shipping, personal advice. */
   protected readonly whyIcons = ['✦', '✈', '✉'];
 }

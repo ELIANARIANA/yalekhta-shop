@@ -12,8 +12,25 @@
         {{ lang.texts()['inquire'] }}
       </a>
     </div>
-    <!-- TEMPORARY: photo area for the "minimal" design preview (hidden in Royal). -->
-    <div class="hero-visual" aria-hidden="true">Yalekhta</div>
+    <!-- Photo/video area for the "minimal" design preview (hidden in Royal).
+         The photo of the first featured product is the poster and the fallback
+         (shown alone under prefers-reduced-motion). -->
+    @let heroImage = productService.featured()[0]?.images?.[0];
+    <div class="hero-visual" aria-hidden="true">
+      @if (heroImage) {
+        <img [src]="heroImage" alt="" />
+      }
+      <video
+        [src]="heroVideo"
+        [poster]="heroImage ?? ''"
+        [muted]="true"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
   </div>
 </section>
 

@@ -2,30 +2,51 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 
 type DesignStyle = 'royal' | 'minimal' | 'festive';
+type HeroMedia = 'video' | 'photo';
 const STORAGE_KEY = 'design-preview';
+const HERO_STORAGE_KEY = 'hero-preview';
 
 /**
- * TEMPORARY dev-only switch to compare design styles (src/styles-minimal.css, styles-festive.css).
- * Delete once a style is chosen. Not translated on purpose: it is never shown to customers.
+ * TEMPORARY dev-only switch to compare design styles (src/styles-minimal.css, styles-festive.css)
+ * and, for Minimal, a hero photo or video (sets <html data-hero="photo">).
+ * Delete once the sister has chosen. Not translated on purpose: it is never shown to customers.
  */
 @Component({
   selector: 'app-style-preview',
   template: `
-    <div class="switch" role="group" aria-label="Design preview">
-      <span>Design</span>
-      @for (s of styles; track s) {
-        <button type="button" [class.active]="current() === s" (click)="current.set(s)">
-          {{ s }}
-        </button>
+    <div class="panel">
+      @if (current() === 'minimal') {
+        <div class="switch" role="group" aria-label="Hero preview">
+          <span>Hero</span>
+          @for (h of heroOptions; track h) {
+            <button type="button" [class.active]="hero() === h" (click)="hero.set(h)">
+              {{ h }}
+            </button>
+          }
+        </div>
       }
+      <div class="switch" role="group" aria-label="Design preview">
+        <span>Design</span>
+        @for (s of styles; track s) {
+          <button type="button" [class.active]="current() === s" (click)="current.set(s)">
+            {{ s }}
+          </button>
+        }
+      </div>
     </div>
   `,
   styles: `
-    .switch {
+    .panel {
       position: fixed;
       bottom: 1rem;
       inset-inline-end: 1rem;
       z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+    .switch {
       display: flex;
       align-items: center;
       gap: 0.25rem;
@@ -56,6 +77,8 @@ export class StylePreview {
 
   protected readonly styles: readonly DesignStyle[] = ['royal', 'minimal', 'festive'];
   protected readonly current = signal<DesignStyle>(this.saved());
+  protected readonly heroOptions: readonly HeroMedia[] = ['video', 'photo'];
+  protected readonly hero = signal<HeroMedia>(this.savedHero());
 
   constructor() {
     effect(() => {
@@ -70,10 +93,28 @@ export class StylePreview {
         localStorage.setItem(STORAGE_KEY, style);
       }
     });
+
+    effect(() => {
+      const hero = this.hero();
+      const root = this.document.documentElement;
+      if (hero === 'photo') {
+        root.setAttribute('data-hero', 'photo');
+      } else {
+        root.removeAttribute('data-hero');
+      }
+      if (this.isBrowser) {
+        localStorage.setItem(HERO_STORAGE_KEY, hero);
+      }
+    });
   }
 
   private saved(): DesignStyle {
     const saved = this.isBrowser ? localStorage.getItem(STORAGE_KEY) : null;
     return this.styles.find((s) => s === saved) ?? 'royal';
+  }
+
+  private savedHero(): HeroMedia {
+    const saved = this.isBrowser ? localStorage.getItem(HERO_STORAGE_KEY) : null;
+    return this.heroOptions.find((h) => h === saved) ?? 'video';
   }
 }
