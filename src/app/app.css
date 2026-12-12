@@ -121,6 +121,29 @@
   inset-inline-start: calc(100% - 1.5rem);
 }
 
+/* ---------- Phones: compact two-row header (logo + menu, then language + theme) ---------- */
+@media (max-width: 600px) {
+  .brand-header {
+    gap: 0.4rem 0.75rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .main-nav {
+    gap: 1rem;
+    margin-inline: 0;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lang-switcher button {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background-color: var(--color-deep);

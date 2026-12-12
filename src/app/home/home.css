@@ -79,6 +79,13 @@ h1 {
   gap: 1.25rem;
 }
 
+@media (max-width: 600px) {
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+}
+
 .category {
   display: block;
   border-radius: 14px;

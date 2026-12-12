@@ -140,6 +140,18 @@ button {
   gap: 2rem 1.5rem;
 }
 
+/* ---------- Phones: two columns like a shop app, tighter spacing ---------- */
+@media (max-width: 600px) {
+  .page {
+    padding: 2.25rem 1rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 0.9rem;
+  }
+}
+
 /* ---------- Buttons ---------- */
 .button {
   display: inline-flex;
