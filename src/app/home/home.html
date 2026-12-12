@@ -1,34 +1,64 @@
 <section class="hero">
-  <div class="page">
-    <h1>{{ shopTitle }}</h1>
-    <p class="subtitle">{{ lang.texts()['subtitle'] }}</p>
+  <div class="hero-inner">
+    <p class="eyebrow">{{ lang.texts()['subtitle'] }}</p>
+    <h1>{{ lang.texts()['heroTitle'] }}</h1>
+    <p class="ornament" aria-hidden="true"><span></span>✦<span></span></p>
     <p class="hero-text">{{ lang.texts()['heroText'] }}</p>
     <div class="actions">
-      <a class="button" routerLink="/products">{{ lang.texts()['viewAll'] }}</a>
-      <a class="button secondary" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
+      <a class="button gold" routerLink="/products">
+        {{ lang.texts()['discover'] }} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="button light" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
         {{ lang.texts()['inquire'] }}
       </a>
     </div>
-    <small>{{ lang.texts()['shipping'] }}</small>
+    <!-- TEMPORARY: photo area for the "minimal" design preview (hidden in Royal). -->
+    <div class="hero-visual" aria-hidden="true">Yalekhta</div>
   </div>
 </section>
 
 <section class="page">
-  <h2>{{ lang.texts()['categories'] }}</h2>
+  <h2 class="section-title" appReveal>{{ lang.texts()['categories'] }}</h2>
   <div class="categories">
-    @for (c of productService.categories; track c.id) {
-      <a routerLink="/products" [queryParams]="{ category: c.id }">
+    @for (c of productService.categories; track c.id; let i = $index) {
+      <a
+        class="category zoom"
+        routerLink="/products"
+        [queryParams]="{ category: c.id }"
+        appReveal
+        [revealDelay]="i * 90"
+      >
         <app-product-image [alt]="lang.pick(c.name)" [label]="lang.pick(c.name)" />
       </a>
     }
   </div>
 </section>
 
+<section class="why">
+  <div class="page">
+    <h2 class="section-title" appReveal>{{ lang.texts()['whyTitle'] }}</h2>
+    <div class="why-grid">
+      @for (n of [1, 2, 3]; track n; let i = $index) {
+        <div class="why-item" appReveal [revealDelay]="i * 120">
+          <span class="why-icon" aria-hidden="true">{{ whyIcons[i] }}</span>
+          <h3>{{ lang.texts()['why' + n + 'Title'] }}</h3>
+          <p>{{ lang.texts()['why' + n + 'Text'] }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
 <section class="page">
-  <h2>{{ lang.texts()['featured'] }}</h2>
+  <h2 class="section-title" appReveal>{{ lang.texts()['featured'] }}</h2>
   <div class="product-grid">
-    @for (p of productService.featured(); track p.slug) {
-      <app-product-card [product]="p" />
+    @for (p of productService.featured(); track p.slug; let i = $index) {
+      <app-product-card [product]="p" appReveal [revealDelay]="i * 90" />
     }
   </div>
+  <p class="more" appReveal>
+    <a class="button secondary" routerLink="/products">
+      {{ lang.texts()['viewAll'] }} <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </p>
 </section>

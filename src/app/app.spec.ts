@@ -23,7 +23,7 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
-      'Yalekhta & Assyrian Crafts',
+      'Handgemacht. Für deinen schönsten Tag.',
     );
   });
 

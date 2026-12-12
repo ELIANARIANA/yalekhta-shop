@@ -1,11 +1,17 @@
+/* Sticky, frosted-glass header. */
 .brand-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 1.5rem;
-  background-color: var(--color-surface);
+  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -20,16 +26,33 @@
   margin-inline-start: 1rem;
 }
 
+/* Gold underline that grows from the start edge on hover. */
 .main-nav a {
+  position: relative;
   padding-block: 0.25rem;
-  border-bottom: 2px solid transparent;
   color: var(--color-text);
   text-decoration: none;
 }
 
-.main-nav a:hover,
-.main-nav a.active {
-  border-bottom-color: var(--color-accent);
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: var(--underline-origin, left);
+  transition: transform 0.3s var(--ease-out);
+}
+
+:host-context([dir='rtl']) .main-nav a::after {
+  --underline-origin: right;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  transform: scaleX(1);
 }
 
 .header-controls {
@@ -47,8 +70,8 @@
 .lang-switcher button {
   background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
   color: var(--color-text);
 }
 
@@ -98,8 +121,37 @@
   inset-inline-start: calc(100% - 1.5rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .theme-switch__knob {
-    transition: none;
-  }
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--color-deep);
+  background-image: var(--pattern-stars);
+  color: var(--color-on-deep);
+  text-align: center;
+}
+
+.footer-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+/* The logo follows the footer's light text instead of the page colors. */
+.footer-logo {
+  --color-text: var(--color-on-deep);
+  --color-accent: var(--color-gold);
+  --color-muted: var(--color-on-deep);
+}
+
+.footer-text {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.footer-small {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.6;
 }

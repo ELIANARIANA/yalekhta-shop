@@ -33,3 +33,20 @@
 <main>
   <router-outlet />
 </main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <app-logo class="footer-logo" />
+    <p class="footer-text">{{ langService.texts()['heroText'] }}</p>
+    <a class="button light" [href]="instagramUrl" target="_blank" rel="noopener noreferrer">
+      {{ langService.texts()['followUs'] }}
+    </a>
+    <p class="footer-small">
+      {{ langService.texts()['shipping'] }} · © {{ year }} Yalekhta. {{ langService.texts()['rights'] }}
+    </p>
+  </div>
+</footer>
+
+@if (devMode) {
+  <app-style-preview />
+}

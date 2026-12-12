@@ -39,7 +39,7 @@ import { Component } from '@angular/core';
       line-height: 1.1;
     }
     .title {
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: var(--font-display);
       font-size: 1.4rem;
       font-weight: 700;
       color: var(--color-accent);

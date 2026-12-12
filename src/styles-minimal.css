@@ -1,0 +1,182 @@
+/*
+ * TEMPORARY: "Modern minimal" design preview, active when <html data-style="minimal">
+ * (set by StylePreview, dev mode only). Once a design is chosen, delete this file, its entry
+ * in angular.json, the style-preview component and the .hero-visual element in home.html.
+ *
+ * Selectors start with :root[data-style='minimal'] so they outrank component styles.
+ */
+
+/* ---------- Tokens ---------- */
+:root[data-style='minimal'] {
+  --color-bg: #ffffff;
+  --color-surface: #f6f5f3;
+  --color-text: #111111;
+  --color-muted: #6b6b6b;
+  --color-accent: #111111;
+  --color-on-accent: #ffffff;
+  --color-border: #e6e4e0;
+  --color-gold: #a8875a; /* the one small accent: soft bronze */
+  --color-on-gold: #ffffff;
+  --color-deep: #f6f5f3;
+  --color-on-deep: #111111;
+  --shadow-lift: 0 10px 30px rgb(0 0 0 / 0.08);
+  --font-display: var(--font-body);
+  --pattern-stars: none;
+}
+
+:root[data-style='minimal'][data-theme='dark'] {
+  --color-bg: #0f0f0f;
+  --color-surface: #181818;
+  --color-text: #f2f2f2;
+  --color-muted: #9a9a9a;
+  --color-accent: #f2f2f2;
+  --color-on-accent: #0f0f0f;
+  --color-border: #2a2a2a;
+  --color-gold: #c9a978;
+  --color-on-gold: #0f0f0f;
+  --color-deep: #181818;
+  --color-on-deep: #f2f2f2;
+}
+
+/* ---------- Type & controls ---------- */
+:root[data-style='minimal'] h1,
+:root[data-style='minimal'] h2,
+:root[data-style='minimal'] h3 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+:root[data-style='minimal'] .button {
+  border-radius: 2px;
+  padding: 0.95rem 1.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:root[data-style='minimal'] .button:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+:root[data-style='minimal'] input,
+:root[data-style='minimal'] .lang-switcher button,
+:root[data-style='minimal'] .filters a {
+  border-radius: 2px;
+}
+
+:root[data-style='minimal'] .section-title {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  text-align: start;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+:root[data-style='minimal'] .section-title::after {
+  content: none;
+}
+
+/* ---------- Hero: split layout, huge thin type, photo area ---------- */
+:root[data-style='minimal'] .hero {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  text-align: start;
+}
+
+:root[data-style='minimal'] .hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  column-gap: 4rem;
+  align-items: center;
+  max-width: 1140px;
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+}
+
+:root[data-style='minimal'] .hero-inner > :not(.hero-visual) {
+  grid-column: 1;
+}
+
+:root[data-style='minimal'] .hero-visual {
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  aspect-ratio: 4 / 5;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+:root[data-style='minimal'] .hero h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+:root[data-style='minimal'] .eyebrow {
+  color: var(--color-gold);
+}
+
+:root[data-style='minimal'] .ornament {
+  display: none;
+}
+
+:root[data-style='minimal'] .hero-text {
+  margin: 1.5rem 0 2.25rem;
+  color: var(--color-muted);
+}
+
+:root[data-style='minimal'] .actions {
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  :root[data-style='minimal'] .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  :root[data-style='minimal'] .hero-visual {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 2.5rem;
+  }
+}
+
+/* ---------- Images & cards: flat, square, no patterns ---------- */
+:root[data-style='minimal'] app-product-image,
+:root[data-style='minimal'] .category {
+  border-radius: 0;
+}
+
+:root[data-style='minimal'] .placeholder {
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+:root[data-style='minimal'] .placeholder::before {
+  content: none;
+}
+
+/* Keep the image zoom, drop the lift and shadow. */
+:root[data-style='minimal'] .zoom:hover app-product-image,
+:root[data-style='minimal'] .category:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-style='minimal'] .why-icon {
+  border-radius: 0;
+}
+
+/* ---------- Footer ---------- */
+:root[data-style='minimal'] .site-footer {
+  border-top: 1px solid var(--color-border);
+}

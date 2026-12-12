@@ -1,0 +1,203 @@
+/*
+ * TEMPORARY: "Colorful festive" design preview, active when <html data-style="festive">
+ * (set by StylePreview, dev mode only). Remove together with styles-minimal.css once a
+ * design is chosen (see CLAUDE.md).
+ *
+ * Selectors start with :root[data-style='festive'] so they outrank component styles.
+ */
+
+/* ---------- Tokens: Assyrian flag colors ---------- */
+:root[data-style='festive'] {
+  --festive-blue: #1f4e9c;
+  --festive-red: #c8102e;
+  --festive-yellow: #f2b632;
+
+  --color-bg: #fffaf2;
+  --color-surface: #fdeedd;
+  --color-text: #13204a;
+  --color-muted: #5c5a6e;
+  --color-accent: var(--festive-red);
+  --color-on-accent: #ffffff;
+  --color-border: #f1dcc0;
+  --color-gold: var(--festive-yellow);
+  --color-on-gold: #13204a;
+  --color-deep: var(--festive-blue);
+  --color-on-deep: #ffffff;
+  --shadow-lift: 0 14px 28px rgb(200 16 46 / 0.22);
+
+  /* Red and white waves, like the rays of the Assyrian flag. */
+  --pattern-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3Cpath d='M0 16 Q15 4 30 16 T60 16 T90 16 T120 16' fill='none' stroke='%23c8102e' stroke-width='3' stroke-opacity='.55'/%3E%3Cpath d='M0 32 Q15 20 30 32 T60 32 T90 32 T120 32' fill='none' stroke='%23ffffff' stroke-width='2' stroke-opacity='.35'/%3E%3C/svg%3E");
+}
+
+:root[data-style='festive'][data-theme='dark'] {
+  --color-bg: #0d1430;
+  --color-surface: #151f45;
+  --color-text: #fdf6ea;
+  --color-muted: #b4b1c4;
+  --color-accent: #ff5a72;
+  --color-on-accent: #0d1430;
+  --color-border: #26305c;
+  --color-deep: #142f6b;
+}
+
+/* ---------- Type & buttons: bold and round ---------- */
+:root[data-style='festive'] h1,
+:root[data-style='festive'] h2,
+:root[data-style='festive'] h3 {
+  font-weight: 800;
+}
+
+:root[data-style='festive'] .button {
+  border-width: 3px;
+  font-weight: 800;
+}
+
+:root[data-style='festive'] .button:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Tricolor bar instead of the gold star under section titles. */
+:root[data-style='festive'] .section-title::after {
+  content: '';
+  width: 90px;
+  height: 6px;
+  margin: 0.7rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--festive-blue) 0 33%,
+    var(--festive-red) 33% 66%,
+    var(--festive-yellow) 66%
+  );
+}
+
+/* ---------- Hero: moving waves, bouncy entrance, spinning star ---------- */
+/* Calm blue center behind the text, waves only around the edges. */
+:root[data-style='festive'] .hero {
+  background-image:
+    radial-gradient(ellipse 55% 60% at 50% 50%, var(--color-deep) 55%, transparent 100%),
+    var(--pattern-stars);
+  animation: festive-waves 12s linear infinite;
+}
+
+:root[data-style='festive'] .hero-inner > * {
+  animation-name: festive-pop;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-style='festive'] .hero h1 {
+  font-size: clamp(2.4rem, 6.5vw, 4.2rem);
+  text-shadow: 0 4px 0 rgb(200 16 46 / 0.6);
+}
+
+:root[data-style='festive'] .eyebrow {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: var(--festive-yellow);
+  color: #13204a;
+  font-weight: 800;
+}
+
+:root[data-style='festive'] .ornament {
+  font-size: 1.6rem;
+}
+
+:root[data-style='festive'] .ornament span {
+  height: 3px;
+  border-radius: 999px;
+}
+
+:root[data-style='festive'] .ornament {
+  animation:
+    festive-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.24s both,
+    festive-spin-color 6s ease-in-out 1.2s infinite;
+}
+
+/* ---------- Category tiles: one flag color each ---------- */
+:root[data-style='festive'] .placeholder {
+  background-image: var(--pattern-stars);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+:root[data-style='festive'] .categories .category:nth-child(4n + 1) .placeholder,
+:root[data-style='festive'] app-product-card:nth-child(3n + 1) .placeholder {
+  background-color: var(--festive-blue);
+}
+
+:root[data-style='festive'] .categories .category:nth-child(4n + 2) .placeholder,
+:root[data-style='festive'] app-product-card:nth-child(3n + 2) .placeholder {
+  background-color: var(--festive-red);
+}
+
+:root[data-style='festive'] .categories .category:nth-child(4n + 3) .placeholder,
+:root[data-style='festive'] app-product-card:nth-child(3n) .placeholder {
+  background-color: #e0a526;
+  color: #13204a;
+}
+
+:root[data-style='festive'] .categories .category:nth-child(4n) .placeholder {
+  background-color: #13204a;
+}
+
+/* Playful tilt on hover. */
+:root[data-style='festive'] .category:hover,
+:root[data-style='festive'] .zoom:hover app-product-image {
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
+:root[data-style='festive'] .category:nth-child(even):hover {
+  transform: translateY(-8px) rotate(1.5deg);
+}
+
+:root[data-style='festive'] .why-icon {
+  border: 0;
+  background: var(--festive-red);
+  color: #ffffff;
+}
+
+:root[data-style='festive'] .why-item:nth-child(2) .why-icon {
+  background: var(--festive-blue);
+}
+
+:root[data-style='festive'] .why-item:nth-child(3) .why-icon {
+  background: var(--festive-yellow);
+  color: #13204a;
+}
+
+/* ---------- Footer ---------- */
+:root[data-style='festive'] .site-footer {
+  border-top: 6px solid var(--festive-red);
+}
+
+/* ---------- Keyframes ---------- */
+/* Only the waves (second layer) move; the calm center stays put. */
+@keyframes festive-waves {
+  to {
+    background-position:
+      0 0,
+      120px 0;
+  }
+}
+
+@keyframes festive-pop {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes festive-spin-color {
+  0%,
+  100% {
+    color: var(--festive-yellow);
+  }
+  50% {
+    color: #ffffff;
+  }
+}

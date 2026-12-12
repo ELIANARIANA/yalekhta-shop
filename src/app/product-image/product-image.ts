@@ -15,31 +15,42 @@ import { Component, input } from '@angular/core';
   styles: `
     :host {
       display: block;
-      aspect-ratio: 1;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 14px;
       background: var(--color-surface);
     }
-    img {
+    img,
+    .placeholder {
       width: 100%;
       height: 100%;
+      transition: transform 0.6s var(--ease-out);
+    }
+    img {
       object-fit: cover;
+    }
+    /* Parents zoom the image on hover by setting .zoom on an ancestor. */
+    :host-context(.zoom:hover) img,
+    :host-context(.zoom:hover) .placeholder {
+      transform: scale(1.06);
     }
     .placeholder {
       display: grid;
       place-items: center;
-      height: 100%;
-      background:
-        radial-gradient(circle at 50% 45%, #e0a526 0 18%, transparent 19%),
-        linear-gradient(135deg, #1f4e9c, #c8102e);
-      color: #fff;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1.1rem;
-      font-weight: 700;
+      align-content: center;
+      gap: 1rem;
+      background-color: var(--color-deep);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgb(212 166 74 / 0.35), transparent 45%),
+        var(--pattern-stars);
+      color: var(--color-gold);
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
     }
-    .placeholder span {
-      margin-top: 55%;
-      text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+    .placeholder::before {
+      content: '✦';
+      font-size: 2.5rem;
     }
   `,
 })

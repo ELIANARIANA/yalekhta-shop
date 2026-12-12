@@ -20,8 +20,8 @@ describe('Home', () => {
     await fixture.whenStable();
   });
 
-  it('should render title', () => {
-    expect(el.querySelector('h1')?.textContent).toContain('Yalekhta & Assyrian Crafts');
+  it('should render the hero headline', () => {
+    expect(el.querySelector('h1')?.textContent).toContain('Handgemacht. Für deinen schönsten Tag.');
   });
 
   it('should show a tile for every category and a card for every featured product', () => {
@@ -37,7 +37,8 @@ describe('Home', () => {
     const text = el.textContent ?? '';
     expect(text).toContain('Featured pieces');
     expect(text).toContain('Price on request');
-    expect(text).toContain('Worldwide shipping from Germany');
+    expect(text).toContain('Made with love');
+    expect(text).toContain('Worldwide shipping');
     expect(text).not.toContain('Preis auf Anfrage');
     expect(text).not.toContain('Versand');
   });

@@ -9,7 +9,7 @@ import { ProductService } from '../services/products';
   selector: 'app-product-card',
   imports: [RouterLink, ProductImage],
   template: `
-    <a [routerLink]="['/products', product().slug]">
+    <a class="zoom" [routerLink]="['/products', product().slug]">
       <app-product-image
         [src]="product().images[0]"
         [alt]="lang.pick(product().name)"
@@ -29,29 +29,29 @@ import { ProductService } from '../services/products';
       text-decoration: none;
     }
     app-product-image {
-      margin-bottom: 0.4rem;
-      transition: transform 0.2s ease;
+      margin-bottom: 0.6rem;
+      transition:
+        transform 0.35s var(--ease-out),
+        box-shadow 0.35s ease;
     }
     a:hover app-product-image {
-      transform: scale(1.02);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
     }
     .category {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--color-muted);
     }
     .name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
       font-weight: 600;
     }
     .price {
       color: var(--color-accent);
       font-size: 0.9rem;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      app-product-image {
-        transition: none;
-      }
     }
   `,
 })
