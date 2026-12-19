@@ -110,7 +110,7 @@ export class StylePreview {
 
   private saved(): DesignStyle {
     const saved = this.isBrowser ? localStorage.getItem(STORAGE_KEY) : null;
-    return this.styles.find((s) => s === saved) ?? 'royal';
+    return this.styles.find((s) => s === saved) ?? 'minimal';
   }
 
   private savedHero(): HeroMedia {

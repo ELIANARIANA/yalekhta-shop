@@ -1,5 +1,5 @@
 /*
- * TEMPORARY: "Modern minimal" design preview, active when <html data-style="minimal">
+ * TEMPORARY: "Modern minimal" design, the current default (<html data-style="minimal"> in index.html)
  * (set by StylePreview, dev mode only). Once a design is chosen, delete this file, its entry
  * in angular.json, the style-preview component and the .hero-visual element in home.html.
  *
