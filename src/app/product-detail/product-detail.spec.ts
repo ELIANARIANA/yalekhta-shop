@@ -42,6 +42,7 @@ describe('ProductDetail', () => {
 
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('h1')?.textContent).toContain('يالخثا العلم الآشوري');
+    expect(document.title).toContain('يالخثا العلم الآشوري');
     expect(el.textContent).toContain('السعر عند الطلب');
   });
 

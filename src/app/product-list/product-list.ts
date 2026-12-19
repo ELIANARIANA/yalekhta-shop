@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { isCategoryId } from '../models/product';
 import { ProductCard } from '../product-card/product-card';
 import { LanguageService } from '../services/language';
+import { usePageMeta } from '../services/page-meta';
 import { ProductService } from '../services/products';
 
 @Component({
@@ -46,4 +47,16 @@ export class ProductList {
       return haystack.includes(q);
     });
   });
+
+  constructor() {
+    usePageMeta(() => {
+      const id = this.activeCategory();
+      return {
+        title: id
+          ? this.lang.pick(this.productService.category(id).name)
+          : this.lang.texts()['productsTitle'],
+        description: this.lang.texts()['metaDescription'],
+      };
+    });
+  }
 }

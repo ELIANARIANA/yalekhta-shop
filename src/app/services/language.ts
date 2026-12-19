@@ -48,6 +48,8 @@ const TRANSLATIONS: Record<AppLang, Record<string, string>> = {
     handmade: 'Handgemacht',
     backToProducts: 'Zurück zu allen Produkten',
     notFound: 'Dieses Produkt wurde nicht gefunden.',
+    metaDescription:
+      'Handgemachte assyrische Yalekhta (Tanztücher), Kopalla und Kliele für deine Hochzeit. Versand aus Deutschland weltweit.',
   },
   en: {
     heroTitle: 'Handmade. For your most beautiful day.',
@@ -86,6 +88,8 @@ const TRANSLATIONS: Record<AppLang, Record<string, string>> = {
     handmade: 'Handmade',
     backToProducts: 'Back to all products',
     notFound: 'This product could not be found.',
+    metaDescription:
+      'Handmade Assyrian Yalekhta (dance scarves), Kopalla and Kliele for your wedding. Worldwide shipping from Germany.',
   },
   ar: {
     heroTitle: 'مصنوعة يدوياً. ليومك الأجمل.',
@@ -124,6 +128,8 @@ const TRANSLATIONS: Record<AppLang, Record<string, string>> = {
     handmade: 'صناعة يدوية',
     backToProducts: 'العودة إلى جميع المنتجات',
     notFound: 'لم يتم العثور على هذا المنتج.',
+    metaDescription:
+      'يالخثا (مناديل رقص) وكوبالا وكليلي آشورية مصنوعة يدوياً لحفل زفافك. شحن لجميع أنحاء العالم من ألمانيا.',
   },
 };
 

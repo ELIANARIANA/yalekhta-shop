@@ -4,6 +4,7 @@ import { ProductCard } from '../product-card/product-card';
 import { ProductImage } from '../product-image/product-image';
 import { Reveal } from '../reveal/reveal';
 import { LanguageService } from '../services/language';
+import { usePageMeta } from '../services/page-meta';
 import { ProductService } from '../services/products';
 import { INSTAGRAM_URL } from '../shop-info';
 
@@ -23,4 +24,11 @@ export class Home {
 
   /** Icons for the three "why us" items: handmade, shipping, personal advice. */
   protected readonly whyIcons = ['✦', '✈', '✉'];
+
+  constructor() {
+    usePageMeta(() => ({
+      title: this.lang.texts()['subtitle'],
+      description: this.lang.texts()['metaDescription'],
+    }));
+  }
 }
